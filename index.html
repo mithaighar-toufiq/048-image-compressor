@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#048 Image Compressor — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="4" fill="none" stroke="#f59e0b" stroke-width="3"/><path d="M10 32 L20 20 L27 27 L32 22 L40 32 Z" fill="#f59e0b"/><circle cx="15" cy="17" r="3" fill="#fde68a"/><path d="M34 6 v8 M30 10 l4 4 4-4" stroke="#fde68a" stroke-width="3" fill="none"/></svg>
+<div><h1><span class="num">#048</span> Image Compressor</h1><small>Real in-browser compression with Canvas — nothing leaves your device</small></div>
+<span class="badge">Intermediate</span>
+</header>
+<main>
+<div id="msg" role="alert"></div>
+<div class="grid">
+<section class="panel">
+<div class="drop" id="drop" tabindex="0"><strong>Drop an image here</strong><p>or click to choose a file (JPG, PNG, WebP, GIF, BMP)</p><p>Max 25 MB</p></div>
+<input type="file" id="file" accept="image/*" hidden>
+<button class="ghost" id="sampleBtn">Generate sample image</button>
+<label>Output format</label>
+<select id="format"><option value="image/jpeg">JPEG (smallest for photos)</option><option value="image/webp">WebP</option><option value="image/png">PNG (lossless, quality ignored)</option></select>
+<label>Quality <span class="val" id="qVal">75%</span></label>
+<input type="range" id="quality" min="5" max="100" value="75">
+<label>Resize to <span class="val" id="rVal">100%</span> of original</label>
+<input type="range" id="resize" min="10" max="100" value="100">
+<label>Max width (px, 0 = no limit)</label>
+<input type="number" id="maxW" min="0" max="10000" value="0">
+<button id="compressBtn" disabled>Compress image</button>
+<button class="ghost" id="resetBtn">Reset</button>
+</section>
+<section>
+<div id="empty" class="empty"><h2>No image yet</h2><p>Upload an image or generate the sample to see before / after sizes here.</p></div>
+<div id="result" hidden>
+<div class="compare">
+<figure><img id="beforeImg" alt="Original image preview"><figcaption id="beforeCap"></figcaption></figure>
+<figure><img id="afterImg" alt="Compressed image preview"><figcaption id="afterCap"></figcaption></figure>
+</div>
+<div class="stats">
+<div class="stat"><b id="stBefore">—</b><span>Original size</span></div>
+<div class="stat"><b id="stAfter">—</b><span>Compressed size</span></div>
+<div class="stat"><b id="stSaved">—</b><span>Saved</span></div>
+<div class="stat"><b id="stRatio">—</b><span>Compression ratio</span></div>
+</div>
+<a class="dl" id="download" href="#" download="compressed.jpg">Download compressed image</a>
+</div>
+<section class="panel" style="margin-top:18px"><h2 style="margin-top:0;font-size:16px">Compression history (this browser only)</h2>
+<div id="histEmpty" class="empty">No compressions yet in this browser.</div>
+<table id="histTable" hidden><thead><tr><th>File</th><th>Before</th><th>After</th><th>Saved</th><th>When</th></tr></thead><tbody id="histBody"></tbody></table>
+<button class="ghost" id="clearHist">Clear history</button></section>
+</section>
+</div>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
